@@ -2,7 +2,7 @@
  * @param {number[]} nums
  * @return {number}
  */
-const removeDuplicates = (nums) => {
+const removeDuplicates = function (nums) {
     let i = 1;
 
     for (let j = i; j < nums.length; j++) {
@@ -16,5 +16,5 @@ const removeDuplicates = (nums) => {
 
 };
 
-let nums = [1,1,2]
+let nums = [1, 1, 2]
 console.log(removeDuplicates(nums))
