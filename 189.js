@@ -1,5 +1,5 @@
 /**
- * @param {[number]} arr
+ * @param {number[]} arr
  * @param {number} k
  */
 const rotate = (arr, k) => {
@@ -14,7 +14,7 @@ const rotate = (arr, k) => {
 }
 
 /**
- * @param {[number]} arr
+ * @param {number[]} arr
  * @param {number} start
  * @param {number} end
  */
