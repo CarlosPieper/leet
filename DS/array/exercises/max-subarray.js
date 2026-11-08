@@ -1,5 +1,5 @@
 /**
- * @param {[number]} nums
+ * @param {number[]} nums
  */
 const maxSubarray = (nums) => {
     if(!nums || nums.length == 0){
