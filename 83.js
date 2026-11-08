@@ -40,7 +40,7 @@ let head = new ListNode(
     )
 )
 
-const printList = () => {
+const printList = (head) => {
     let temp = head;
     while (temp !== null) {
         console.log(temp.val);
