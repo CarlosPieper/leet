@@ -23,13 +23,15 @@ function merge(array1, array2) {
 }
 
 function mergeSort(array) {
-    if(array.length < 2){
-        return
+    if (array.length < 2) {
+        return array
     }
-
-    
+    let midIndex = Math.floor(array.length / 2)
+    let left = mergeSort(array.slice(0, midIndex))
+    let right = mergeSort(array.slice(midIndex))
+    return merge(left, right)
 }
 
 console.log(merge([1, 3, 5, 7], [2, 4, 6, 8]))
 
-console.log(mergeSort([1,7,8,3,5,4,2,6]))
+console.log(mergeSort([1, 7, 8, 3, 5, 4, 2, 6]))
