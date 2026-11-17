@@ -7,15 +7,20 @@ function TreeNode(val, left, right) {
  * @param {TreeNode} root
  * @return {number[]}
  */
-//entender
 var postorderTraversal = function (root) {
+    if (!root) {
+        return []
+    }
     let stack = []
     let stack2 = []
     let result = []
+
+    let current = root
+
     stack.push(current)
 
     while (stack.length > 0) {
-        let current = stack.pop()
+        current = stack.pop()
         stack2.push(current.val)
         if (current.left) {
             stack.push(current.left)
