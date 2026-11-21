@@ -4,11 +4,10 @@
  */
 var isPalindrome = function (s) {
     s = s.toLowerCase().replace(/[^a-z0-9]/g, '');
-    for (let i = 0; i < Math.ceil(s.length / 2); i++) {
+    let half = Math.floor(s.length / 2)
+    for (let i = 0; i < half; i++) {
         let j = s.length - 1 - i
-        if (j <= i) {
-            return true
-        } else if (s[i] !== s[j]) {
+        if (s[i] != s[j]) {
             return false
         }
     }
