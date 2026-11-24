@@ -4,14 +4,15 @@
  * @return {boolean}
  */
 var isAnagram = function (s, t) {
-    if(s.length !== t.length){
+    if (s.length !== t.length) {
         return false
     }
-    
+
     const map = new Map()
+
     for (let i = 0; i < s.length; i++) {
         let count = map.get(s[i])
-        map.set(s[i], count ? count + 1 : 1)
+        map.set(s[i], count === undefined ? 1 : count + 1)
     }
 
     for (let i = 0; i < t.length; i++) {
@@ -26,7 +27,7 @@ var isAnagram = function (s, t) {
         }
     }
 
-    return map.size == 0
+    return map.size === 0
 };
 
 console.log(isAnagram("anagram", "nagaram"))
