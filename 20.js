@@ -3,7 +3,7 @@
  * @return {boolean}
  */
 var isValid = function (s) {
-    let pendingOpeners = [];
+    let pendingOpeners = []
 
     const openers = new Map([
         [')', '('],
@@ -12,25 +12,19 @@ var isValid = function (s) {
     ])
 
     for (let i = 0; i < s.length; i++) {
-        const p = s[i];
-        if (p == "(" || p == "[" || p == "{") {
-            pendingOpeners.push(s[i]);
-            continue;
+        let char = s[i]
+        let opener = openers.get(char)
+        if (opener === undefined) {
+            pendingOpeners.push(char)
+            continue
         }
-
-        const opener = openers.get(s[i])
-
-        if (pendingOpeners[pendingOpeners.length - 1] != opener) {
+        const last = pendingOpeners.pop()
+        if (opener !== last) {
             return false
         }
-
-        pendingOpeners.pop();
     }
-    if (pendingOpeners.length == 0) {
-        return true
-    }
-    return false;
-};
+    return pendingOpeners.length === 0
+}
 
 
 let s = "()[]{}"
