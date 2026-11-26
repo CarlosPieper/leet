@@ -12,18 +12,14 @@ var maxDepth = function (root) {
         return 0
     }
 
-    function search(left, right) {
-        if (!left && !right) {
-            return 1
-        }
-
-        return Math.max(
-            left ? search(left.left, left.right): 0,
-            right ? search(right.left, right.right): 0
-        ) + 1
+    if (!root.left && !root.right) {
+        return 1
     }
 
-    return search(root.left, root.right)
+    return Math.max(
+        1 + maxDepth(root.left),
+        1 + maxDepth(root.right)
+    )
 };
 
 // [3,9,20,null,null,15,7]
