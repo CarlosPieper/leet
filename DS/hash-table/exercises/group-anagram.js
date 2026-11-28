@@ -24,14 +24,9 @@ const groupAnagrams = (arr) => {
     const map = new Map()
 
     for (let word of arr) {
-        const group = word.split('').sort().join('')
-        if (!map.has(group)) {
-            map.set(group, [word])
-            continue
-        }
-        const value = map.get(group)
-        value.push(word)
-        map.set(group, value)
+        const key = word.split('').sort().join('')
+        if (!map.has(key)) map.set(key, [])
+        map.get(key).push(word)
     }
 
     return Array.from(map.values())
