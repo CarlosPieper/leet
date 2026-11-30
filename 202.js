@@ -16,7 +16,6 @@ var isHappy = function (n) {
             return false
         }
         if (currentTotal == 1) {
-            console.log(map, n, num)
             return true
         }
         map.set(n, currentTotal)
