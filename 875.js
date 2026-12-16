@@ -4,7 +4,7 @@
  * @return {number}
  */
 var minEatingSpeed = function (piles, h) {
-    let left = 1; 
+    let left = 1
     let right = Math.max(...piles)
     let result = right
 
